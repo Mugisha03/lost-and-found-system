@@ -121,24 +121,24 @@ a {
         <!-- Report Found Item Form -->
         <div class="form-box">
             <h2>📢 Report a Found Item</h2>
-            <form>
+            <form method="POST">
                 <label>Item Name:</label>
-                <input type="text" name="item" required>
+                <input type="text" name="item_name" required autocomplete="off">
 
                 <label>Description:</label>
-                <textarea name="description" required></textarea>
+                <textarea name="description" required autocomplete="off"></textarea>
 
                 <label>Date Found:</label>
-                <input type="date" name="date_found" required>
+                <input type="date" name="date_found" required autocomplete="off">
 
                 <label>Location Found:</label>
-                <input type="text" name="location_found" required>
+                <input type="text" name="location_found" required autocomplete="off">
 
                 <label>Upload Photo:</label>
                 <input type="file" name="photo" accept="image/*">
 
                 <label>Finder's Contact:</label>
-                <input type="email" name="finder_email" placeholder="example@email.com" required>
+                <input type="tel" name="contact_info" placeholder="07XXXXXXXX or +2547XXXXXXXX" required autocomplete="off">
 
                 <button type="submit">Submit</button>
             </form>
@@ -147,3 +147,80 @@ a {
 
 </body>
 </html>
+<?php 
+include 'database.php';
+if ($_SERVER["REQUEST_METHOD"]== "POST") {
+    $item_name = $_POST['item_name'];
+    $description = $_POST['description'];
+    $date_found = $_POST['date_found'];
+    $location_found = $_POST['location_found'];
+    $contact_info = $_POST['contact_info'];
+    $errors = [];
+    // Validate and Format Kenyan Phone Number
+    if (preg_match('/^07\d{8}$/', $contact_info)) {
+        $contact_info = preg_replace('/^07/', '+2547', $contact_info); // Convert to +254 format
+    }
+
+    if (!preg_match('/^\+2547\d{8}$/', $contact_info)) {
+        $errors[] = "❌ Invalid Kenyan phone number. Use +2547XXXXXXXX format.";
+    }
+
+     // Handle File Upload
+    $photo = '';
+    if (isset($_FILES['photo']) && $_FILES['photo']['error'] == 0) {
+        $allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/tiff', 'image/bmp', 'image/jpg', 'image/jfif'];
+        $maxFileSize = 5 * 1024 * 1024; // 5MB file size limit
+        $target_dir = "image/";  // Changed folder name to 'image'
+
+        // Check for valid file type
+        if (!in_array($_FILES['photo']['type'], $allowedTypes)) {
+            $errors[] = "❌ Invalid file type. Only JPEG, PNG, GIF, TIFF, JFIF and BMP are allowed.";
+        }
+
+        // Check file size
+        if ($_FILES['photo']['size'] > $maxFileSize) {
+            $errors[] = "❌ File size is too large. Maximum size is 5MB.";
+        }
+
+        // Check if 'image' directory exists
+        if (!is_dir($target_dir)) {
+            mkdir($target_dir, 0777, true);  // Create the folder with proper permissions
+        }
+
+        // Proceed with file upload if no errors
+        if (empty($errors)) {
+            $photo = $target_dir . basename($_FILES["photo"]["name"]);
+            if (!move_uploaded_file($_FILES["photo"]["tmp_name"], $photo)) {
+                $errors[] = "❌ Error uploading file.";
+            }
+        }
+    }
+
+    // Insert into Database if no errors
+    if (empty($errors)) {
+        $stmt = $conn->prepare("INSERT INTO found_items (item_name, description, date_found, location_found, photo, contact_info, status)
+                                VALUES (?, ?, ?, ?, ?, ?, 'pending')");
+
+        if (!$stmt) {
+            die("❌ Error preparing statement: " . $conn->error);
+        }
+
+        $stmt->bind_param("ssssss", $item_name, $description, $date_found, $location_found, $photo, $contact_info);
+
+        if ($stmt->execute()) {
+            echo "✅ Found item report submitted and is pending admin approval.";
+        } else {
+            echo "❌ Error executing query: " . $stmt->error;
+        }
+
+        $stmt->close();
+    } else {
+        foreach ($errors as $error) {
+            echo $error . "<br>";
+        }
+    }
+
+    $conn->close();
+
+}
+ ?>

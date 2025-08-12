@@ -1,0 +1,172 @@
+<svg viewBox="0 0 1000 700" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background with subtle gradient -->
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f8f9fa;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#e9ecef;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.2"/>
+    </filter>
+    <marker id="arrowhead" markerWidth="12" markerHeight="8" refX="11" refY="4" orient="auto">
+      <polygon points="0 0, 12 4, 0 8" fill="#333333"/>
+    </marker>
+  </defs>
+  
+  <rect width="1000" height="700" fill="url(#bgGrad)"/>
+  
+  <!-- Title with enhanced styling -->
+  <rect x="200" y="15" width="600" height="50" fill="#333333" rx="8" filter="url(#shadow)"/>
+  <text x="500" y="35" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#ffffff">
+    MKU Lost and Found System
+  </text>
+  <text x="500" y="55" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#ffffff">
+    Context Diagram (Level 0 DFD)
+  </text>
+  
+  <!-- Student/User Entity (Left) -->
+  <rect x="30" y="260" width="160" height="110" fill="#E8E8E8" stroke="#333333" stroke-width="2" rx="5" filter="url(#shadow)"/>
+  <text x="110" y="305" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#000000">
+    Student/User
+  </text>
+  <text x="110" y="325" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#000000">
+    External Entity
+  </text>
+  
+  <!-- Admin Entity (Right) -->
+  <rect x="810" y="260" width="160" height="110" fill="#E8E8E8" stroke="#333333" stroke-width="2" rx="5" filter="url(#shadow)"/>
+  <text x="890" y="305" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#000000">
+    Admin
+  </text>
+  <text x="890" y="325" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#000000">
+    External Entity
+  </text>
+  
+  <!-- Central Process (Circle) -->
+  <circle cx="500" cy="315" r="90" fill="#D9EAF7" stroke="#333333" stroke-width="3" filter="url(#shadow)"/>
+  <text x="500" y="295" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#000000">
+    1.0
+  </text>
+  <text x="500" y="315" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#000000">
+    MKU Lost and Found
+  </text>
+  <text x="500" y="335" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#000000">
+    System
+  </text>
+  
+  <!-- Data Flows from Student/User to System -->
+  
+  <!-- Submit Lost Item Form -->
+  <line x1="190" y1="280" x2="410" y2="280" stroke="#333333" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <text x="300" y="275" font-family="Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#000000">
+    Submit Lost Item Form
+  </text>
+  
+  <!-- Submit Found Item Form -->
+  <line x1="190" y1="305" x2="410" y2="305" stroke="#333333" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <text x="300" y="300" font-family="Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#000000">
+    Submit Found Item Form
+  </text>
+  
+  <!-- Submit Claim -->
+  <line x1="190" y1="330" x2="410" y2="330" stroke="#333333" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <text x="300" y="325" font-family="Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#000000">
+    Submit Claim
+  </text>
+  
+  <!-- Submit Appeal -->
+  <line x1="190" y1="355" x2="410" y2="355" stroke="#333333" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <text x="300" y="350" font-family="Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#000000">
+    Submit Appeal
+  </text>
+  
+  <!-- Data Flows from System to Student/User -->
+  
+  <!-- Claim Status/Notification -->
+  <line x1="410" y1="260" x2="190" y2="260" stroke="#333333" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <text x="300" y="255" font-family="Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#000000">
+    Claim Status
+  </text>
+  
+  <!-- Claim Decision Notification -->
+  <line x1="410" y1="380" x2="190" y2="380" stroke="#333333" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <text x="300" y="375" font-family="Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#000000">
+    Claim Decision
+  </text>
+  <text x="300" y="390" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#000000">
+    (Email Notification)
+  </text>
+  
+  <!-- Data Flows from Admin to System -->
+  
+  <!-- Approve/Reject Claim -->
+  <line x1="810" y1="300" x2="590" y2="300" stroke="#333333" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <text x="700" y="295" font-family="Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#000000">
+    Approve/Reject Claim
+  </text>
+  
+  <!-- Data Flows from System to Admin -->
+  
+  <!-- Pending Claims/Reports -->
+  <line x1="590" y1="330" x2="810" y2="330" stroke="#333333" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <text x="700" y="325" font-family="Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#000000">
+    Pending Claims/Reports
+  </text>
+  
+  <!-- Data Stores Section -->
+  <rect x="150" y="480" width="700" height="150" fill="#ffffff" stroke="#333333" stroke-width="2" rx="8" filter="url(#shadow)"/>
+  <text x="500" y="505" font-family="Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="middle" fill="#000000">
+    Data Stores (Internal Components)
+  </text>
+  
+  <!-- Data Store Grid Layout -->
+  
+  <!-- D1 Found Items -->
+  <rect x="180" y="520" width="120" height="25" fill="#FFF9DB" stroke="#333333" stroke-width="1" rx="3"/>
+  <text x="240" y="538" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#000000">
+    D1: Found Items
+  </text>
+  
+  <!-- D2 Lost Items -->
+  <rect x="320" y="520" width="120" height="25" fill="#FFF9DB" stroke="#333333" stroke-width="1" rx="3"/>
+  <text x="380" y="538" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#000000">
+    D2: Lost Items
+  </text>
+  
+  <!-- D3 User Claims -->
+  <rect x="460" y="520" width="120" height="25" fill="#FFF9DB" stroke="#333333" stroke-width="1" rx="3"/>
+  <text x="520" y="538" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#000000">
+    D3: User Claims
+  </text>
+  
+  <!-- D4 Appeals -->
+  <rect x="600" y="520" width="120" height="25" fill="#FFF9DB" stroke="#333333" stroke-width="1" rx="3"/>
+  <text x="660" y="538" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#000000">
+    D4: Appeals
+  </text>
+  
+  <!-- Legend -->
+  <rect x="180" y="570" width="500" height="50" fill="#f8f9fa" stroke="#CCCCCC" stroke-width="1" rx="5"/>
+  <text x="430" y="585" font-family="Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#000000">
+    DFD Notation Legend
+  </text>
+  
+  <!-- Legend items in a row -->
+  <rect x="200" y="595" width="50" height="15" fill="#E8E8E8" stroke="#333333" stroke-width="1" rx="2"/>
+  <text x="225" y="606" font-family="Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#000000">Entity</text>
+  
+  <circle cx="300" cy="602" r="10" fill="#D9EAF7" stroke="#333333" stroke-width="1"/>
+  <text x="320" y="606" font-family="Arial, sans-serif" font-size="12" fill="#000000">Process</text>
+  
+  <line x1="380" y1="602" x2="420" y2="602" stroke="#333333" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <text x="440" y="606" font-family="Arial, sans-serif" font-size="12" fill="#000000">Data Flow</text>
+  
+  <rect x="550" y="595" width="45" height="15" fill="#FFF9DB" stroke="#333333" stroke-width="1" rx="2"/>
+<text x="570" y="606" font-family="Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#000000">Store</text>
+  
+  <!-- System Boundary -->
+  <rect x="350" y="190" width="300" height="250" fill="none" stroke="#CCCCCC" stroke-width="2" stroke-dasharray="8,4" opacity="0.8" rx="10"/>
+  <text x="365" y="208" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#CCCCCC">System Boundary</text>
+  
+ 
+</svg>

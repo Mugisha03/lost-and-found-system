@@ -1,6 +1,11 @@
 <?php 
-session_start();
+session_start(); // Start session
+
+// Destroy the session to log the user out
+session_unset();
 session_destroy();
-header("Location: index.php"); // Redirect to home after logout
+
+// Redirect to the home page after logging out
+header("Location: index.php");
 exit();
  ?>
